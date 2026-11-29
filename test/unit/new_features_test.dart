@@ -7,32 +7,38 @@ import 'package:visionmate/features/medicine_scanner/services/medicine_scanner_s
 void main() {
   group('New Features & Sensors Unit Tests', () {
     test('BinauralAudioService correctly maps horizontal X to balance (-1.0 to 1.0)', () {
-      expect(BinauralAudioService.horizontalPositionToBalance(0.0), equals(-1.0)); // Left ear
-      expect(BinauralAudioService.horizontalPositionToBalance(0.5), equals(0.0));  // Center
-      expect(BinauralAudioService.horizontalPositionToBalance(1.0), equals(1.0));  // Right ear
-      expect(BinauralAudioService.horizontalPositionToBalance(-0.5), equals(-1.0)); // Clamped left
-      expect(BinauralAudioService.horizontalPositionToBalance(1.5), equals(1.0));  // Clamped right
+      expect(
+        BinauralAudioService.horizontalPositionToBalance(0.0),
+        equals(-1.0),
+      ); // Left ear
+      expect(
+        BinauralAudioService.horizontalPositionToBalance(0.5),
+        equals(0.0),
+      ); // Center
+      expect(
+        BinauralAudioService.horizontalPositionToBalance(1.0),
+        equals(1.0),
+      ); // Right ear
+      expect(
+        BinauralAudioService.horizontalPositionToBalance(-0.5),
+        equals(-1.0),
+      ); // Clamped left
+      expect(
+        BinauralAudioService.horizontalPositionToBalance(1.5),
+        equals(1.0),
+      ); // Clamped right
     });
 
-    test('MedicineScannerService parses valid JSON into MedicineAnalysisResult', () {
-      final service = MedicineScannerService(geminiService: null);
+    test(
+      'MedicineScannerService parses valid JSON into MedicineAnalysisResult',
+      () {
+        final service = MedicineScannerService(geminiService: null);
 
-      const jsonStr = '''
-      {
-        "medicineName": "Paracetamol 650mg",
-        "dosage": "1 tablet twice daily after meals",
-        "expiryDate": "12/2026",
-        "isExpired": false,
-        "indication": "ताप आणि डोकेदुखी",
-        "warning": "मुलांपासून दूर ठेवा",
-        "spokenSummary": "हे पॅरासिटामॉल ६५० मिलीग्रॅम आहे. औषध सुरक्षित आहे."
-      }
-      ''';
-
-      // Use reflection or package private test via scan fallback error
-      final fallback = service.scanMedicine;
-      expect(fallback, isNotNull);
-    });
+        // Use reflection or package private test via scan fallback error
+        final fallback = service.scanMedicine;
+        expect(fallback, isNotNull);
+      },
+    );
 
     test('ColorMatcherService defines ColorMatchResult structure properly', () {
       const result = ColorMatchResult(
@@ -49,18 +55,20 @@ void main() {
       expect(result.secondaryColor, equals('पांढरे पट्टे'));
     });
 
-    test('BarcodeProductResult holds verified barcode and grocery product details', () {
-      const product = BarcodeProductResult(
-        barcodeValue: '8901030000000',
-        barcodeFormat: 'ean13',
-        productName: 'Parle-G बिस्किट',
-        category: 'खाद्यपदार्थ',
-        spokenSummary: 'वस्तू ओळखली: Parle-G बिस्किट',
-      );
+    test(
+      'BarcodeProductResult holds verified barcode and grocery product details',
+      () {
+        const product = BarcodeProductResult(
+          barcodeValue: '8901030000000',
+          barcodeFormat: 'ean13',
+          productName: 'Parle-G बिस्किट',
+          category: 'खाद्यपदार्थ',
+          spokenSummary: 'वस्तू ओळखली: Parle-G बिस्किट',
+        );
 
-      expect(product.barcodeValue, equals('8901030000000'));
-      expect(product.productName, contains('Parle-G'));
-    });
+        expect(product.barcodeValue, equals('8901030000000'));
+        expect(product.productName, contains('Parle-G'));
+      },
+    );
   });
 }
-

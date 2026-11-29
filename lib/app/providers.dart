@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 import '../core/audio/tts_service.dart';
 import '../core/audio/ai_voice_service.dart';
+import '../core/audio/cloud_tts_service.dart';
+import '../core/audio/voice_persona_service.dart';
 import '../core/speech/speech_service.dart';
 import '../core/haptics/haptic_service.dart';
 import '../core/haptics/haptic_patterns.dart';
@@ -10,7 +13,15 @@ import '../core/coordinator/unified_voice_controller.dart';
 import '../core/storage/preferences_service.dart';
 import '../core/storage/history_repository.dart';
 import '../core/storage/saved_places_repository.dart';
+import '../core/storage/disk_cache_service.dart';
+import '../core/storage/offline_mode_manager.dart';
 import '../core/camera/camera_service.dart';
+import '../core/vision/local_vision_service.dart';
+import '../core/vision/adaptive_scan_controller.dart';
+import '../core/vision/obstacle_distance_estimator.dart';
+import '../core/power/battery_optimization_service.dart';
+import '../core/monitoring/latency_tracker.dart';
+import '../core/update/in_app_update_service.dart';
 import '../features/navigation/services/location_service.dart';
 import '../features/navigation/services/routing_service.dart';
 import '../features/safety_alerts/services/safety_alert_manager.dart';
@@ -113,7 +124,9 @@ final emergencyServiceProvider = Provider<EmergencyService>((ref) {
 });
 
 // AI & Vision Inference Services
-final sceneUnderstandingServiceProvider = Provider<SceneUnderstandingService>((ref) {
+final sceneUnderstandingServiceProvider = Provider<SceneUnderstandingService>((
+  ref,
+) {
   final gemini = ref.watch(geminiVisionServiceProvider);
   return DefaultSceneUnderstandingService(geminiService: gemini);
 });
@@ -123,7 +136,9 @@ final ocrServiceProvider = Provider<OcrService>((ref) {
   return DefaultOcrService(geminiService: gemini);
 });
 
-final currencyDetectionServiceProvider = Provider<CurrencyDetectionService>((ref) {
+final currencyDetectionServiceProvider = Provider<CurrencyDetectionService>((
+  ref,
+) {
   final gemini = ref.watch(geminiVisionServiceProvider);
   return DefaultCurrencyDetectionService(geminiService: gemini);
 });
@@ -142,6 +157,85 @@ final imageQaServiceProvider = Provider<ImageQaService>((ref) {
 final aiVoiceServiceProvider = Provider<AiVoiceService>((ref) {
   final prefs = ref.watch(preferencesServiceProvider);
   return AiVoiceService(preferencesService: prefs);
+});
+
+// Cloud TTS Service (Google Cloud / Bhashini)
+final cloudTtsServiceProvider = Provider<CloudTtsService>((ref) {
+  final prefs = ref.watch(preferencesServiceProvider);
+  final service = CloudTtsService(prefs);
+  ref.onDispose(() => service.dispose());
+  return service;
+});
+
+// Voice Persona Service
+final voicePersonaServiceProvider = Provider<VoicePersonaService>((ref) {
+  final prefs = ref.watch(preferencesServiceProvider);
+  final service = VoicePersonaService(prefs);
+  service.loadPersona();
+  ref.onDispose(() => service);
+  return service;
+});
+
+// Disk Cache Service
+final diskCacheServiceProvider = Provider<DiskCacheService>((ref) {
+  final service = DiskCacheService();
+  ref.onDispose(() => service.dispose());
+  return service;
+});
+
+// Offline Mode Manager
+final offlineModeManagerProvider = Provider<OfflineModeManager>((ref) {
+  final prefsInstance = ref.watch(sharedPreferencesProvider);
+  final service = OfflineModeManager(prefsInstance);
+  ref.onDispose(() => service);
+  return service;
+});
+
+// Local Vision Service (On-device MLKit)
+final localVisionServiceProvider = Provider<LocalVisionService>((ref) {
+  final service = LocalVisionService();
+  ref.onDispose(() => service.dispose());
+  return service;
+});
+
+// Adaptive Scan Controller
+final adaptiveScanControllerProvider = Provider<AdaptiveScanController>((ref) {
+  final service = AdaptiveScanController();
+  ref.onDispose(() => service.dispose());
+  return service;
+});
+
+// Battery Optimization Service
+final batteryOptimizationServiceProvider = Provider<BatteryOptimizationService>(
+  (ref) {
+    final service = BatteryOptimizationService();
+    ref.onDispose(() => service);
+    return service;
+  },
+);
+
+// Obstacle Distance Estimator
+final obstacleDistanceEstimatorProvider = Provider<ObstacleDistanceEstimator>((
+  ref,
+) {
+  final service = ObstacleDistanceEstimator();
+  ref.onDispose(() => service);
+  return service;
+});
+
+// Latency Tracker
+final latencyTrackerProvider = Provider<LatencyTracker>((ref) {
+  final service = LatencyTracker();
+  ref.onDispose(() => service.dispose());
+  return service;
+});
+
+// In-App Update Service
+final inAppUpdateServiceProvider = Provider<InAppUpdateService>((ref) {
+  final prefs = ref.watch(preferencesServiceProvider);
+  final service = InAppUpdateService(prefs);
+  ref.onDispose(() => service);
+  return service;
 });
 
 // Unified Voice Controller Provider

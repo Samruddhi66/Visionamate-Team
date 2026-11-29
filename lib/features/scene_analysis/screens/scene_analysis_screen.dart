@@ -1,8 +1,11 @@
 import "../../voice_assistant/widgets/voice_assistant_modal.dart";
+
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../app/localization/app_localizations.dart';
 import '../../../app/providers.dart';
 import '../../../app/theme/accessibility_tokens.dart';
@@ -16,7 +19,8 @@ class SceneAnalysisScreen extends ConsumerStatefulWidget {
   const SceneAnalysisScreen({super.key});
 
   @override
-  ConsumerState<SceneAnalysisScreen> createState() => _SceneAnalysisScreenState();
+  ConsumerState<SceneAnalysisScreen> createState() =>
+      _SceneAnalysisScreenState();
 }
 
 class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
@@ -49,7 +53,9 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final strings = AppStrings.of(context);
-      ref.read(unifiedVoiceControllerProvider).speak(
+      ref
+          .read(unifiedVoiceControllerProvider)
+          .speak(
             '${strings.aiVision}. Starting real-time camera analysis. Touch anywhere on the screen to explore surroundings.',
           );
       _captureAndAnalyze();
@@ -94,19 +100,25 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
       if (normX < 0.33) {
         return TouchFeedbackInfo(
           zone: 'Upper Left',
-          description: isMr ? 'वर डावीकडे' : (isHi ? 'ऊपर बाईं ओर' : 'Upper left sector in view.'),
+          description: isMr
+              ? 'वर डावीकडे'
+              : (isHi ? 'ऊपर बाईं ओर' : 'Upper left sector in view.'),
           haptic: HapticPattern.lightTap,
         );
       } else if (normX > 0.67) {
         return TouchFeedbackInfo(
           zone: 'Upper Right',
-          description: isMr ? 'वर उजवीकडे' : (isHi ? 'ऊपर दाईं ओर' : 'Upper right sector in view.'),
+          description: isMr
+              ? 'वर उजवीकडे'
+              : (isHi ? 'ऊपर दाईं ओर' : 'Upper right sector in view.'),
           haptic: HapticPattern.lightTap,
         );
       } else {
         return TouchFeedbackInfo(
           zone: 'Ahead in Distance',
-          description: isMr ? 'थेट समोर वरची बाजू' : (isHi ? 'सीधे सामने ऊपर' : 'Directly ahead in distance.'),
+          description: isMr
+              ? 'थेट समोर वरची बाजू'
+              : (isHi ? 'सीधे सामने ऊपर' : 'Directly ahead in distance.'),
           haptic: HapticPattern.lightTap,
         );
       }
@@ -117,19 +129,27 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
       if (normX < 0.33) {
         return TouchFeedbackInfo(
           zone: 'Left Side',
-          description: isMr ? 'डावी बाजू' : (isHi ? 'बाईं ओर' : 'Left side view.'),
+          description: isMr
+              ? 'डावी बाजू'
+              : (isHi ? 'बाईं ओर' : 'Left side view.'),
           haptic: HapticPattern.lightTap,
         );
       } else if (normX > 0.67) {
         return TouchFeedbackInfo(
           zone: 'Right Side',
-          description: isMr ? 'उजवी बाजू' : (isHi ? 'दाईं ओर' : 'Right side view.'),
+          description: isMr
+              ? 'उजवी बाजू'
+              : (isHi ? 'दाईं ओर' : 'Right side view.'),
           haptic: HapticPattern.lightTap,
         );
       } else {
         return TouchFeedbackInfo(
           zone: 'Center Ahead',
-          description: isMr ? 'थेट समोर मध्यभागी मार्ग' : (isHi ? 'सीधे सामने केंद्र रास्ता' : 'Front center pathway directly ahead.'),
+          description: isMr
+              ? 'थेट समोर मध्यभागी मार्ग'
+              : (isHi
+                    ? 'सीधे सामने केंद्र रास्ता'
+                    : 'Front center pathway directly ahead.'),
           haptic: HapticPattern.lightTap,
         );
       }
@@ -139,19 +159,27 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
     if (normX < 0.33) {
       return TouchFeedbackInfo(
         zone: 'Lower Left Ground',
-        description: isMr ? 'खाली डावीकडे जमीन' : (isHi ? 'नीचे बाईं ओर ज़मीन' : 'Lower left ground area.'),
+        description: isMr
+            ? 'खाली डावीकडे जमीन'
+            : (isHi ? 'नीचे बाईं ओर ज़मीन' : 'Lower left ground area.'),
         haptic: HapticPattern.lightTap,
       );
     } else if (normX > 0.67) {
       return TouchFeedbackInfo(
         zone: 'Lower Right Ground',
-        description: isMr ? 'खाली उजवीकडे जमीन' : (isHi ? 'नीचे दाईं ओर ज़मीन' : 'Lower right ground area.'),
+        description: isMr
+            ? 'खाली उजवीकडे जमीन'
+            : (isHi ? 'नीचे दाईं ओर ज़मीन' : 'Lower right ground area.'),
         haptic: HapticPattern.lightTap,
       );
     } else {
       return TouchFeedbackInfo(
         zone: 'Ground Level Ahead',
-        description: isMr ? 'थेट समोर जमिनीचा चालण्याचा मार्ग' : (isHi ? 'सीधे सामने ज़मीनी रास्ता' : 'Ground walking path directly ahead.'),
+        description: isMr
+            ? 'थेट समोर जमिनीचा चालण्याचा मार्ग'
+            : (isHi
+                  ? 'सीधे सामने ज़मीनी रास्ता'
+                  : 'Ground walking path directly ahead.'),
         haptic: HapticPattern.lightTap,
       );
     }
@@ -176,7 +204,9 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
       _lastSpokenZone = info.zone;
       _lastSpokenTime = now;
       ref.read(hapticServiceProvider).trigger(info.haptic);
-      ref.read(unifiedVoiceControllerProvider).speak(info.description, interrupt: true);
+      ref
+          .read(unifiedVoiceControllerProvider)
+          .speak(info.description, interrupt: true);
     }
   }
 
@@ -199,6 +229,8 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
     final cameraService = ref.read(cameraServiceProvider);
     final historyRepo = ref.read(historyRepositoryProvider);
     final lang = ref.read(preferencesServiceProvider).language;
+    final latencyTracker = ref.read(latencyTrackerProvider);
+    final offlineManager = ref.read(offlineModeManagerProvider);
 
     await haptics.trigger(HapticPattern.processingStarted);
     if (!_isContinuousScan) {
@@ -211,7 +243,9 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
       setState(() => _isAnalyzing = false);
       await haptics.trigger(HapticPattern.actionError);
       if (!_isContinuousScan) {
-        await voice.speak('Camera is not ready. Please check camera permissions.');
+        await voice.speak(
+          'Camera is not ready. Please check camera permissions.',
+        );
       }
       return;
     }
@@ -219,10 +253,18 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
     final stopwatch = Stopwatch()..start();
     final result = await sceneService.analyzeScene(
       imageFile: frame,
-      verbosity: _mode == 'detailed' ? DescriptionVerbosity.detailed : DescriptionVerbosity.concise,
+      verbosity: _mode == 'detailed'
+          ? DescriptionVerbosity.detailed
+          : DescriptionVerbosity.concise,
       languageCode: lang,
     );
     stopwatch.stop();
+
+    // Track latency for auto-model-switching
+    latencyTracker.record(
+      'scene_analysis',
+      stopwatch.elapsedMilliseconds.toDouble(),
+    );
 
     if (!mounted) return;
 
@@ -235,13 +277,23 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
       _realDetectedObjects = result.realWorldObjects;
     });
 
-    await historyRepo.addEntry(HistoryEntry(
-      id: DateTime.now().millisecondsSinceEpoch.toString(),
-      title: 'Scene: ${_mode.toUpperCase()}',
-      category: 'scene',
-      content: result.descriptionText,
-      timestamp: DateTime.now(),
-    ));
+    // Cache description for offline use
+    if (result.descriptionText.isNotEmpty) {
+      await offlineManager.cacheDescription(
+        'scene_${DateTime.now().millisecondsSinceEpoch ~/ 60000}',
+        result.descriptionText,
+      );
+    }
+
+    await historyRepo.addEntry(
+      HistoryEntry(
+        id: DateTime.now().millisecondsSinceEpoch.toString(),
+        title: 'Scene: ${_mode.toUpperCase()}',
+        category: 'scene',
+        content: result.descriptionText,
+        timestamp: DateTime.now(),
+      ),
+    );
 
     await haptics.trigger(HapticPattern.actionSuccess);
     if (!_isContinuousScan || isNewDesc) {
@@ -252,6 +304,7 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
   void _toggleContinuousScan() {
     final haptics = ref.read(hapticServiceProvider);
     final voice = ref.read(unifiedVoiceControllerProvider);
+    final adaptiveScan = ref.read(adaptiveScanControllerProvider);
     haptics.trigger(HapticPattern.buttonTap);
 
     setState(() {
@@ -259,17 +312,31 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
     });
 
     if (_isContinuousScan) {
-      voice.speak('Continuous fast scanning activated.');
+      voice.speak('Continuous adaptive scanning activated.');
       _continuousScanTimer?.cancel();
-      _continuousScanTimer = Timer.periodic(const Duration(milliseconds: 3200), (_) {
-        if (!_isAnalyzing && mounted) {
-          _captureAndAnalyze();
-        }
-      });
+      adaptiveScan.start();
+      _continuousScanTimer = Timer.periodic(
+        Duration(milliseconds: adaptiveScan.currentIntervalMs),
+        (_) {
+          if (!_isAnalyzing && mounted) {
+            _captureAndAnalyze();
+            _continuousScanTimer?.cancel();
+            _continuousScanTimer = Timer.periodic(
+              Duration(milliseconds: adaptiveScan.currentIntervalMs),
+              (_) {
+                if (!_isAnalyzing && mounted) {
+                  _captureAndAnalyze();
+                }
+              },
+            );
+          }
+        },
+      );
     } else {
       voice.speak('Continuous scanning stopped.');
       _continuousScanTimer?.cancel();
       _continuousScanTimer = null;
+      adaptiveScan.stop();
     }
   }
 
@@ -311,7 +378,11 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
                       children: [
                         const Row(
                           children: [
-                            Icon(Icons.auto_awesome_rounded, color: AppColors.primaryCyan, size: 24),
+                            Icon(
+                              Icons.auto_awesome_rounded,
+                              color: AppColors.primaryCyan,
+                              size: 24,
+                            ),
                             SizedBox(width: 10),
                             Text(
                               'Gemini AI Vision Key',
@@ -324,7 +395,10 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
                           ],
                         ),
                         IconButton(
-                          icon: const Icon(Icons.close_rounded, color: Colors.white70),
+                          icon: const Icon(
+                            Icons.close_rounded,
+                            color: Colors.white70,
+                          ),
                           onPressed: () => Navigator.pop(ctx),
                         ),
                       ],
@@ -332,7 +406,11 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
                     const SizedBox(height: 10),
                     const Text(
                       'Paste your Google AI Studio Gemini API key. Get yours free at aistudio.google.com → "Get API key".',
-                      style: TextStyle(color: AppColors.textSecondaryDark, fontSize: 13, height: 1.4),
+                      style: TextStyle(
+                        color: AppColors.textSecondaryDark,
+                        fontSize: 13,
+                        height: 1.4,
+                      ),
                     ),
                     const SizedBox(height: 16),
                     TextField(
@@ -340,7 +418,9 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
                       style: const TextStyle(color: Colors.white, fontSize: 14),
                       decoration: InputDecoration(
                         labelText: 'Gemini API Key',
-                        labelStyle: const TextStyle(color: AppColors.primaryCyan),
+                        labelStyle: const TextStyle(
+                          color: AppColors.primaryCyan,
+                        ),
                         hintText: 'Paste key here',
                         hintStyle: const TextStyle(color: Colors.white38),
                         filled: true,
@@ -351,14 +431,20 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(14),
-                          borderSide: const BorderSide(color: AppColors.primaryCyan, width: 1.5),
+                          borderSide: const BorderSide(
+                            color: AppColors.primaryCyan,
+                            width: 1.5,
+                          ),
                         ),
                       ),
                     ),
                     if (testStatus != null) ...[
                       const SizedBox(height: 12),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 10,
+                        ),
                         decoration: BoxDecoration(
                           color: (testSuccess == true)
                               ? AppColors.successGreen.withValues(alpha: 0.15)
@@ -373,7 +459,9 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
                         child: Text(
                           testStatus!,
                           style: TextStyle(
-                            color: (testSuccess == true) ? AppColors.successGreen : AppColors.warningAmber,
+                            color: (testSuccess == true)
+                                ? AppColors.successGreen
+                                : AppColors.warningAmber,
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
                           ),
@@ -387,9 +475,13 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
                           child: OutlinedButton(
                             style: OutlinedButton.styleFrom(
                               foregroundColor: AppColors.primaryCyan,
-                              side: const BorderSide(color: AppColors.primaryCyan),
+                              side: const BorderSide(
+                                color: AppColors.primaryCyan,
+                              ),
                               padding: const EdgeInsets.symmetric(vertical: 12),
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
                             ),
                             onPressed: isTesting
                                 ? null
@@ -402,7 +494,8 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
                                     if (candidate.isEmpty) {
                                       setModalState(() {
                                         testSuccess = false;
-                                        testStatus = 'Please paste your API key first.';
+                                        testStatus =
+                                            'Please paste your API key first.';
                                       });
                                       return;
                                     }
@@ -411,7 +504,9 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
                                       testStatus = 'Testing key...';
                                       testSuccess = null;
                                     });
-                                    final ok = await gemini.testConnection(customKey: candidate);
+                                    final ok = await gemini.testConnection(
+                                      customKey: candidate,
+                                    );
                                     setModalState(() {
                                       isTesting = false;
                                       testSuccess = ok;
@@ -424,9 +519,17 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
                                 ? const SizedBox(
                                     width: 18,
                                     height: 18,
-                                    child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.primaryCyan),
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      color: AppColors.primaryCyan,
+                                    ),
                                   )
-                                : const Text('Test Key', style: TextStyle(fontWeight: FontWeight.bold)),
+                                : const Text(
+                                    'Test Key',
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -436,7 +539,9 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
                               backgroundColor: AppColors.primaryCyan,
                               foregroundColor: Colors.black,
                               padding: const EdgeInsets.symmetric(vertical: 12),
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
                             ),
                             onPressed: () async {
                               var savedKey = keyController.text.trim();
@@ -454,7 +559,10 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
                               }
                               voice.speak('Key saved. Re-scanning scene.');
                             },
-                            child: const Text('Save & Scan', style: TextStyle(fontWeight: FontWeight.bold)),
+                            child: const Text(
+                              'Save & Scan',
+                              style: TextStyle(fontWeight: FontWeight.bold),
+                            ),
                           ),
                         ),
                       ],
@@ -509,10 +617,14 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
             },
           ),
           IconButton(
-            tooltip: _isContinuousScan ? 'Pause Auto-Scan' : 'Enable Fast Continuous Scan',
+            tooltip: _isContinuousScan
+                ? 'Pause Auto-Scan'
+                : 'Enable Fast Continuous Scan',
             icon: Icon(
               _isContinuousScan ? Icons.bolt_rounded : Icons.flash_off_rounded,
-              color: _isContinuousScan ? AppColors.warningAmber : Colors.white70,
+              color: _isContinuousScan
+                  ? AppColors.warningAmber
+                  : Colors.white70,
             ),
             onPressed: _toggleContinuousScan,
           ),
@@ -521,16 +633,25 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
             child: Center(
               child: InkWell(
                 onTap: () => _showQuickApiKeyModal(context),
-                borderRadius: BorderRadius.circular(AccessibilityTokens.radiusPill),
+                borderRadius: BorderRadius.circular(
+                  AccessibilityTokens.radiusPill,
+                ),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 5,
+                  ),
                   decoration: BoxDecoration(
                     color: _isLocalMode
                         ? AppColors.primaryCyan.withValues(alpha: 0.15)
                         : AppColors.successGreen.withValues(alpha: 0.2),
-                    borderRadius: BorderRadius.circular(AccessibilityTokens.radiusPill),
+                    borderRadius: BorderRadius.circular(
+                      AccessibilityTokens.radiusPill,
+                    ),
                     border: Border.all(
-                      color: _isLocalMode ? AppColors.primaryCyan : AppColors.successGreen,
+                      color: _isLocalMode
+                          ? AppColors.primaryCyan
+                          : AppColors.successGreen,
                       width: 1.2,
                     ),
                   ),
@@ -542,14 +663,20 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
                         height: 8,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: _isLocalMode ? AppColors.primaryCyan : AppColors.successGreen,
+                          color: _isLocalMode
+                              ? AppColors.primaryCyan
+                              : AppColors.successGreen,
                         ),
                       ),
                       const SizedBox(width: 6),
                       Text(
-                        _isContinuousScan ? 'Auto-Scan ⚡' : strings.liveAnalysis,
+                        _isContinuousScan
+                            ? 'Auto-Scan ⚡'
+                            : strings.liveAnalysis,
                         style: TextStyle(
-                          color: _isLocalMode ? AppColors.primaryCyan : AppColors.successGreen,
+                          color: _isLocalMode
+                              ? AppColors.primaryCyan
+                              : AppColors.successGreen,
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
                         ),
@@ -588,14 +715,17 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
                           child: AnimatedBuilder(
                             animation: _scannerPulseController,
                             builder: (context, _) {
-                              final scale = 0.8 + 0.3 * _scannerPulseController.value;
+                              final scale =
+                                  0.8 + 0.3 * _scannerPulseController.value;
                               return Container(
                                 width: 220 * scale,
                                 height: 220 * scale,
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
                                   border: Border.all(
-                                    color: AppColors.primaryCyan.withValues(alpha: 0.5),
+                                    color: AppColors.primaryCyan.withValues(
+                                      alpha: 0.5,
+                                    ),
                                     width: 2,
                                   ),
                                 ),
@@ -621,12 +751,21 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
                         right: 16,
                         child: Center(
                           child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 7,
+                            ),
                             decoration: BoxDecoration(
-                              color: AppColors.surfaceDark.withValues(alpha: 0.88),
-                              borderRadius: BorderRadius.circular(AccessibilityTokens.radiusPill),
+                              color: AppColors.surfaceDark.withValues(
+                                alpha: 0.88,
+                              ),
+                              borderRadius: BorderRadius.circular(
+                                AccessibilityTokens.radiusPill,
+                              ),
                               border: Border.all(
-                                color: AppColors.primaryCyan.withValues(alpha: 0.5),
+                                color: AppColors.primaryCyan.withValues(
+                                  alpha: 0.5,
+                                ),
                                 width: 1.2,
                               ),
                               boxShadow: [
@@ -639,7 +778,11 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
                             child: const Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Icon(Icons.touch_app_rounded, color: AppColors.primaryCyan, size: 16),
+                                Icon(
+                                  Icons.touch_app_rounded,
+                                  color: AppColors.primaryCyan,
+                                  size: 16,
+                                ),
                                 SizedBox(width: 8),
                                 Text(
                                   'Explore by Touch: Touch anywhere for voice & haptics',
@@ -676,12 +819,16 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             border: Border.all(
-                              color: AppColors.primaryCyan.withValues(alpha: 0.85),
+                              color: AppColors.primaryCyan.withValues(
+                                alpha: 0.85,
+                              ),
                               width: 2.5,
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: AppColors.primaryCyan.withValues(alpha: 0.45),
+                                color: AppColors.primaryCyan.withValues(
+                                  alpha: 0.45,
+                                ),
                                 blurRadius: 20,
                                 spreadRadius: 4,
                               ),
@@ -709,11 +856,19 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
                           Positioned(
                             top: -38,
                             child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 5,
+                              ),
                               decoration: BoxDecoration(
-                                color: AppColors.surfaceDark.withValues(alpha: 0.95),
+                                color: AppColors.surfaceDark.withValues(
+                                  alpha: 0.95,
+                                ),
                                 borderRadius: BorderRadius.circular(14),
-                                border: Border.all(color: AppColors.primaryCyan, width: 1.5),
+                                border: Border.all(
+                                  color: AppColors.primaryCyan,
+                                  width: 1.5,
+                                ),
                                 boxShadow: [
                                   BoxShadow(
                                     color: Colors.black.withValues(alpha: 0.6),
@@ -724,7 +879,11 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  const Icon(Icons.touch_app_rounded, color: AppColors.primaryCyan, size: 14),
+                                  const Icon(
+                                    Icons.touch_app_rounded,
+                                    color: AppColors.primaryCyan,
+                                    size: 14,
+                                  ),
                                   const SizedBox(width: 6),
                                   Text(
                                     _currentTouchZone!,
@@ -759,7 +918,9 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
                         behavior: HitTestBehavior.opaque,
                         onTap: () {
                           haptics.trigger(HapticPattern.selectionClick);
-                          final text = (_lastDescription != null && _lastDescription!.isNotEmpty)
+                          final text =
+                              (_lastDescription != null &&
+                                  _lastDescription!.isNotEmpty)
                               ? _lastDescription!
                               : strings.analyzingSurroundings;
                           voice.speak(text, interrupt: true);
@@ -767,229 +928,305 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
                         child: Container(
                           width: double.infinity,
                           padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: AppColors.surfaceDark.withValues(alpha: 0.92),
-                        borderRadius: BorderRadius.circular(AccessibilityTokens.radiusL),
-                        border: Border.all(color: AppColors.cardBorderDark, width: 1.5),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.5),
-                            blurRadius: 16,
-                            offset: const Offset(0, 4),
-                          ),
-                        ],
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              const Icon(Icons.camera_alt_rounded, color: AppColors.primaryCyan, size: 20),
-                              const SizedBox(width: 8),
-                              Text(
-                                strings.aiAnalysisTitle,
-                                style: const TextStyle(
-                                  color: AppColors.primaryCyan,
-                                  fontWeight: FontWeight.w800,
-                                  fontSize: 15,
-                                ),
+                          decoration: BoxDecoration(
+                            color: AppColors.surfaceDark.withValues(
+                              alpha: 0.92,
+                            ),
+                            borderRadius: BorderRadius.circular(
+                              AccessibilityTokens.radiusL,
+                            ),
+                            border: Border.all(
+                              color: AppColors.cardBorderDark,
+                              width: 1.5,
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withValues(alpha: 0.5),
+                                blurRadius: 16,
+                                offset: const Offset(0, 4),
                               ),
-                              const SizedBox(width: 8),
-                              Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                                decoration: BoxDecoration(
-                                  color: hasApiKey
-                                      ? AppColors.successGreen.withValues(alpha: 0.15)
-                                      : AppColors.warningAmber.withValues(alpha: 0.15),
-                                  borderRadius: BorderRadius.circular(8),
-                                  border: Border.all(
-                                    color: hasApiKey
-                                        ? AppColors.successGreen.withValues(alpha: 0.4)
-                                        : AppColors.warningAmber.withValues(alpha: 0.4),
-                                    width: 1,
-                                  ),
-                                ),
-                                child: Builder(
-                                  builder: (context) {
-                                    final m = ref.watch(geminiVisionServiceProvider).activeModel;
-                                    final display = m.contains('flash-lite')
-                                        ? 'Gemini Lite'
-                                        : m.contains('3.8')
-                                            ? 'Gemini 3.8'
-                                            : m.contains('3.5')
-                                                ? 'Gemini 3.5'
-                                                : 'Gemini Vision';
-                                    return Text(
-                                      hasApiKey
-                                          ? '$display ⚡ ${_lastLatencyMs > 0 ? '${_lastLatencyMs}ms' : 'Live'}'
-                                          : 'Key Required 🔑',
-                                      style: TextStyle(
-                                        color: hasApiKey ? AppColors.successGreen : AppColors.warningAmber,
-                                        fontSize: 11,
-                                        fontWeight: FontWeight.w700,
-                                      ),
-                                    );
-                                  },
-                                ),
-                              ),
-                              const Spacer(),
-                              if (!ref.read(preferencesServiceProvider).hasGeminiApiKey)
-                                TextButton.icon(
-                                  style: TextButton.styleFrom(
-                                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                                    minimumSize: Size.zero,
-                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                    foregroundColor: AppColors.primaryCyan,
-                                  ),
-                                  icon: const Icon(Icons.key_rounded, size: 14),
-                                  label: const Text('Add Key', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
-                                  onPressed: () => _showQuickApiKeyModal(context),
-                                ),
-                              if (_isAnalyzing)
-                                const SizedBox(
-                                  width: 16,
-                                  height: 16,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    valueColor: AlwaysStoppedAnimation<Color>(AppColors.primaryCyan),
-                                  ),
-                                ),
                             ],
                           ),
-                          const SizedBox(height: 10),
-                          Text(
-                            _lastDescription ?? strings.analyzingSurroundings,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 14,
-                              height: 1.45,
-                              fontWeight: FontWeight.w500,
-                            ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  const Icon(
+                                    Icons.camera_alt_rounded,
+                                    color: AppColors.primaryCyan,
+                                    size: 20,
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Text(
+                                    strings.aiAnalysisTitle,
+                                    style: const TextStyle(
+                                      color: AppColors.primaryCyan,
+                                      fontWeight: FontWeight.w800,
+                                      fontSize: 15,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 2,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: hasApiKey
+                                          ? AppColors.successGreen.withValues(
+                                              alpha: 0.15,
+                                            )
+                                          : AppColors.warningAmber.withValues(
+                                              alpha: 0.15,
+                                            ),
+                                      borderRadius: BorderRadius.circular(8),
+                                      border: Border.all(
+                                        color: hasApiKey
+                                            ? AppColors.successGreen.withValues(
+                                                alpha: 0.4,
+                                              )
+                                            : AppColors.warningAmber.withValues(
+                                                alpha: 0.4,
+                                              ),
+                                        width: 1,
+                                      ),
+                                    ),
+                                    child: Builder(
+                                      builder: (context) {
+                                        final m = ref
+                                            .watch(geminiVisionServiceProvider)
+                                            .activeModel;
+                                        final display = m.contains('flash-lite')
+                                            ? 'Gemini Lite'
+                                            : m.contains('3.8')
+                                            ? 'Gemini 3.8'
+                                            : m.contains('3.5')
+                                            ? 'Gemini 3.5'
+                                            : 'Gemini Vision';
+                                        return Text(
+                                          hasApiKey
+                                              ? '$display ⚡ ${_lastLatencyMs > 0 ? '${_lastLatencyMs}ms' : 'Live'}'
+                                              : 'Key Required 🔑',
+                                          style: TextStyle(
+                                            color: hasApiKey
+                                                ? AppColors.successGreen
+                                                : AppColors.warningAmber,
+                                            fontSize: 11,
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                  const Spacer(),
+                                  if (!ref
+                                      .read(preferencesServiceProvider)
+                                      .hasGeminiApiKey)
+                                    TextButton.icon(
+                                      style: TextButton.styleFrom(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 8,
+                                          vertical: 2,
+                                        ),
+                                        minimumSize: Size.zero,
+                                        tapTargetSize:
+                                            MaterialTapTargetSize.shrinkWrap,
+                                        foregroundColor: AppColors.primaryCyan,
+                                      ),
+                                      icon: const Icon(
+                                        Icons.key_rounded,
+                                        size: 14,
+                                      ),
+                                      label: const Text(
+                                        'Add Key',
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      onPressed: () =>
+                                          _showQuickApiKeyModal(context),
+                                    ),
+                                  if (_isAnalyzing)
+                                    const SizedBox(
+                                      width: 16,
+                                      height: 16,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                        valueColor:
+                                            AlwaysStoppedAnimation<Color>(
+                                              AppColors.primaryCyan,
+                                            ),
+                                      ),
+                                    ),
+                                ],
+                              ),
+                              const SizedBox(height: 10),
+                              Text(
+                                _lastDescription ??
+                                    strings.analyzingSurroundings,
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 14,
+                                  height: 1.45,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ],
                           ),
-                        ],
+                        ),
                       ),
-                    ),
-                  ),
 
-                    const SizedBox(height: 16),
+                      const SizedBox(height: 16),
 
-                    // 3 Floating Action Controls: Camera, Elevated Cyan Mic, Listen
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        // 1. Shutter / Capture Button (Left)
-                        Semantics(
-                          button: true,
-                          label: strings.capture,
-                          child: GestureDetector(
-                            behavior: HitTestBehavior.opaque,
-                            onTap: _isAnalyzing
-                                ? null
-                                : () {
-                                    haptics.trigger(HapticPattern.buttonTap);
-                                    _captureAndAnalyze();
-                                  },
-                            child: InkWell(
+                      // 3 Floating Action Controls: Camera, Elevated Cyan Mic, Listen
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          // 1. Shutter / Capture Button (Left)
+                          Semantics(
+                            button: true,
+                            label: strings.capture,
+                            child: GestureDetector(
+                              behavior: HitTestBehavior.opaque,
                               onTap: _isAnalyzing
                                   ? null
                                   : () {
                                       haptics.trigger(HapticPattern.buttonTap);
                                       _captureAndAnalyze();
                                     },
-                              borderRadius: BorderRadius.circular(34),
-                              child: Container(
-                                width: 64,
-                                height: 64,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: AppColors.cardDark,
-                                  border: Border.all(color: AppColors.cardBorderDark, width: 1.5),
+                              child: InkWell(
+                                onTap: _isAnalyzing
+                                    ? null
+                                    : () {
+                                        haptics.trigger(
+                                          HapticPattern.buttonTap,
+                                        );
+                                        _captureAndAnalyze();
+                                      },
+                                borderRadius: BorderRadius.circular(34),
+                                child: Container(
+                                  width: 64,
+                                  height: 64,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: AppColors.cardDark,
+                                    border: Border.all(
+                                      color: AppColors.cardBorderDark,
+                                      width: 1.5,
+                                    ),
+                                  ),
+                                  child: const Icon(
+                                    Icons.camera_alt_rounded,
+                                    color: Colors.white,
+                                    size: 30,
+                                  ),
                                 ),
-                                child: const Icon(Icons.camera_alt_rounded, color: Colors.white, size: 30),
                               ),
                             ),
                           ),
-                        ),
 
-                        // 2. Elevated Cyan Mic Button (Center Hero)
-                        Semantics(
-                          button: true,
-                          label: strings.tapToSpeak,
-                          child: GestureDetector(
-                            behavior: HitTestBehavior.opaque,
-                            onTap: () {
-                              haptics.trigger(HapticPattern.listeningStarted);
-                              VoiceAssistantModal.show(context);
-                            },
-                            child: InkWell(
+                          // 2. Elevated Cyan Mic Button (Center Hero)
+                          Semantics(
+                            button: true,
+                            label: strings.tapToSpeak,
+                            child: GestureDetector(
+                              behavior: HitTestBehavior.opaque,
                               onTap: () {
                                 haptics.trigger(HapticPattern.listeningStarted);
                                 VoiceAssistantModal.show(context);
                               },
-                              borderRadius: BorderRadius.circular(42),
-                              child: Container(
-                                width: 78,
-                                height: 78,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  gradient: const RadialGradient(
-                                    colors: [Color(0xFF00E5FF), Color(0xFF00B0FF)],
-                                  ),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: const Color(0xFF00E5FF).withValues(alpha: 0.5),
-                                      blurRadius: 20,
-                                      spreadRadius: 2,
+                              child: InkWell(
+                                onTap: () {
+                                  haptics.trigger(
+                                    HapticPattern.listeningStarted,
+                                  );
+                                  VoiceAssistantModal.show(context);
+                                },
+                                borderRadius: BorderRadius.circular(42),
+                                child: Container(
+                                  width: 78,
+                                  height: 78,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    gradient: const RadialGradient(
+                                      colors: [
+                                        Color(0xFF00E5FF),
+                                        Color(0xFF00B0FF),
+                                      ],
                                     ),
-                                  ],
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: const Color(0xFF00E5FF)
+                                            .withValues(alpha: 0.5),
+                                        blurRadius: 20,
+                                        spreadRadius: 2,
+                                      ),
+                                    ],
+                                  ),
+                                  child: const Icon(
+                                    Icons.mic_rounded,
+                                    color: Colors.white,
+                                    size: 38,
+                                  ),
                                 ),
-                                child: const Icon(Icons.mic_rounded, color: Colors.white, size: 38),
                               ),
                             ),
                           ),
-                        ),
 
-                        // 3. Speaker / Listen Button (Right)
-                        Semantics(
-                          button: true,
-                          label: strings.listen,
-                          child: GestureDetector(
-                            behavior: HitTestBehavior.opaque,
-                            onTap: () {
-                              haptics.trigger(HapticPattern.selectionClick);
-                              final textToSpeak = (_lastDescription != null && _lastDescription!.isNotEmpty)
-                                  ? _lastDescription!
-                                  : strings.analyzingSurroundings;
-                              voice.speak(textToSpeak, interrupt: true);
-                            },
-                            child: InkWell(
+                          // 3. Speaker / Listen Button (Right)
+                          Semantics(
+                            button: true,
+                            label: strings.listen,
+                            child: GestureDetector(
+                              behavior: HitTestBehavior.opaque,
                               onTap: () {
                                 haptics.trigger(HapticPattern.selectionClick);
-                                final textToSpeak = (_lastDescription != null && _lastDescription!.isNotEmpty)
+                                final textToSpeak =
+                                    (_lastDescription != null &&
+                                        _lastDescription!.isNotEmpty)
                                     ? _lastDescription!
                                     : strings.analyzingSurroundings;
                                 voice.speak(textToSpeak, interrupt: true);
                               },
-                              borderRadius: BorderRadius.circular(34),
-                              child: Container(
-                                width: 64,
-                                height: 64,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: AppColors.cardDark,
-                                  border: Border.all(color: AppColors.cardBorderDark, width: 1.5),
+                              child: InkWell(
+                                onTap: () {
+                                  haptics.trigger(HapticPattern.selectionClick);
+                                  final textToSpeak =
+                                      (_lastDescription != null &&
+                                          _lastDescription!.isNotEmpty)
+                                      ? _lastDescription!
+                                      : strings.analyzingSurroundings;
+                                  voice.speak(textToSpeak, interrupt: true);
+                                },
+                                borderRadius: BorderRadius.circular(34),
+                                child: Container(
+                                  width: 64,
+                                  height: 64,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: AppColors.cardDark,
+                                    border: Border.all(
+                                      color: AppColors.cardBorderDark,
+                                      width: 1.5,
+                                    ),
+                                  ),
+                                  child: const Icon(
+                                    Icons.volume_up_rounded,
+                                    color: Colors.white,
+                                    size: 30,
+                                  ),
                                 ),
-                                child: const Icon(Icons.volume_up_rounded, color: Colors.white, size: 30),
                               ),
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                  ],
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
             ],
           ),
         ),

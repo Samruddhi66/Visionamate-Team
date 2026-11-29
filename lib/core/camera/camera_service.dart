@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:camera/camera.dart';
 import 'package:flutter/foundation.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -17,14 +18,17 @@ class DeviceCameraService implements CameraService {
   CameraController? _controller;
   bool _isInitialized = false;
   Completer<bool>? _initCompleter;
-  final StreamController<bool> _stateController = StreamController<bool>.broadcast();
+  final StreamController<bool> _stateController =
+      StreamController<bool>.broadcast();
 
   @override
   CameraController? get controller => _controller;
 
   @override
   bool get isInitialized =>
-      _isInitialized && _controller != null && (_controller?.value.isInitialized ?? false);
+      _isInitialized &&
+      _controller != null &&
+      (_controller?.value.isInitialized ?? false);
 
   @override
   Stream<bool> get stateStream => _stateController.stream;
@@ -32,7 +36,9 @@ class DeviceCameraService implements CameraService {
   @override
   Future<bool> initialize() async {
     // If already fully initialized and controller is active, return immediately
-    if (_isInitialized && _controller != null && (_controller?.value.isInitialized ?? false)) {
+    if (_isInitialized &&
+        _controller != null &&
+        (_controller?.value.isInitialized ?? false)) {
       return true;
     }
 
@@ -89,7 +95,8 @@ class DeviceCameraService implements CameraService {
 
       final newController = CameraController(
         backCamera,
-        ResolutionPreset.medium, // Balanced for on-device inference speed and battery
+        ResolutionPreset
+            .low, // 640x480 - sufficient for scene analysis, faster capture
         enableAudio: false,
         imageFormatGroup: ImageFormatGroup.jpeg,
       );
@@ -141,7 +148,9 @@ class DeviceCameraService implements CameraService {
 
     final ctrl = _controller;
     if (ctrl == null || !ctrl.value.isInitialized) {
-      debugPrint('[CameraService] CameraController was not initialized in time.');
+      debugPrint(
+        '[CameraService] CameraController was not initialized in time.',
+      );
       return null;
     }
 
@@ -184,7 +193,8 @@ class DeviceCameraService implements CameraService {
 /// Mock Camera Service for automated test environments
 class MockCameraService implements CameraService {
   bool _isInitialized = false;
-  final StreamController<bool> _stateController = StreamController<bool>.broadcast();
+  final StreamController<bool> _stateController =
+      StreamController<bool>.broadcast();
 
   @override
   CameraController? get controller => null;

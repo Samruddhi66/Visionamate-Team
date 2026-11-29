@@ -1,14 +1,9 @@
 import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
-enum TtsState {
-  idle,
-  speaking,
-  paused,
-  stopped,
-  error,
-}
+enum TtsState { idle, speaking, paused, stopped, error }
 
 abstract class TtsService {
   TtsState get state;
@@ -19,6 +14,7 @@ abstract class TtsService {
 
   Future<void> initialize();
   Future<void> speak(String text, {bool interrupt = true});
+  Future<void> speakSsml(String ssmlText, {bool interrupt = true});
   Future<void> pause();
   Future<void> stop();
   Future<void> repeatLast();
@@ -33,7 +29,8 @@ abstract class TtsService {
 
 class FlutterTtsService implements TtsService {
   final FlutterTts _flutterTts;
-  final StreamController<TtsState> _stateController = StreamController<TtsState>.broadcast();
+  final StreamController<TtsState> _stateController =
+      StreamController<TtsState>.broadcast();
 
   TtsState _state = TtsState.idle;
   String? _lastSpokenText;
@@ -43,11 +40,12 @@ class FlutterTtsService implements TtsService {
   double _currentPitch = 1.04;
   double _currentSpeechRate = 0.55; // Increased for faster, more natural speech
   bool _isInitialized = false;
-  
+
   /// Cache for synthesized audio to avoid redundant API calls
   final Map<String, String> _audioCache = {};
 
-  FlutterTtsService({FlutterTts? flutterTts}) : _flutterTts = flutterTts ?? FlutterTts();
+  FlutterTtsService({FlutterTts? flutterTts})
+    : _flutterTts = flutterTts ?? FlutterTts();
 
   @override
   TtsState get state => _state;
@@ -92,13 +90,28 @@ class FlutterTtsService implements TtsService {
     text = text.replaceAll('₹', 'rupees');
 
     // 4. Natural distance conversion: 50m / 50 m -> 50 meters
-    text = text.replaceAllMapped(RegExp(r'(\d+)\s*m\b'), (m) => '${m[1]} meters');
+    text = text.replaceAllMapped(
+      RegExp(r'(\d+)\s*m\b'),
+      (m) => '${m[1]} meters',
+    );
 
     // 5. Expand acronyms to phonetic letters
-    text = text.replaceAllMapped(RegExp(r'\bSOS\b', caseSensitive: true), (_) => 'S.O.S');
-    text = text.replaceAllMapped(RegExp(r'\bOCR\b', caseSensitive: true), (_) => 'O.C.R');
-    text = text.replaceAllMapped(RegExp(r'\bAR\b', caseSensitive: true), (_) => 'A.R');
-    text = text.replaceAllMapped(RegExp(r'\bAI\b', caseSensitive: true), (_) => 'A.I');
+    text = text.replaceAllMapped(
+      RegExp(r'\bSOS\b', caseSensitive: true),
+      (_) => 'S.O.S',
+    );
+    text = text.replaceAllMapped(
+      RegExp(r'\bOCR\b', caseSensitive: true),
+      (_) => 'O.C.R',
+    );
+    text = text.replaceAllMapped(
+      RegExp(r'\bAR\b', caseSensitive: true),
+      (_) => 'A.R',
+    );
+    text = text.replaceAllMapped(
+      RegExp(r'\bAI\b', caseSensitive: true),
+      (_) => 'A.I',
+    );
 
     // 6. Colons, semicolons, and bullets to gentle conversational pauses
     text = text.replaceAll(RegExp(r'[:;•|]'), ',');
@@ -166,13 +179,20 @@ class FlutterTtsService implements TtsService {
   }
 
   /// Automatically locates, ranks, and assigns the best neural/natural voice available on the device.
-  Future<void> _applyBestNaturalVoice({String? targetLocale, String? persona}) async {
+  Future<void> _applyBestNaturalVoice({
+    String? targetLocale,
+    String? persona,
+  }) async {
     try {
       var voicesData = await _flutterTts.getVoices;
       if (kIsWeb) {
         // Browser voices (Chrome/Edge/Safari) load asynchronously from Web Speech API
         for (int i = 0; i < 4; i++) {
-          if (voicesData != null && voicesData is List && voicesData.isNotEmpty) break;
+          if (voicesData != null &&
+              voicesData is List &&
+              voicesData.isNotEmpty) {
+            break;
+          }
           await Future.delayed(Duration(milliseconds: 200 + (i * 200)));
           voicesData = await _flutterTts.getVoices;
         }
@@ -273,8 +293,7 @@ class FlutterTtsService implements TtsService {
           score += 25;
         }
         if (wantsMale &&
-            (nameLower.contains('male') ||
-                nameLower.contains('man'))) {
+            (nameLower.contains('male') || nameLower.contains('man'))) {
           score += 25;
         }
 
@@ -300,7 +319,9 @@ class FlutterTtsService implements TtsService {
           'name': bestVoice['name']!,
           'locale': bestVoice['locale'] ?? locale,
         });
-        debugPrint('[TTS] Activated natural voice: ${bestVoice['name']} (score: $highestScore)');
+        debugPrint(
+          '[TTS] Activated natural voice: ${bestVoice['name']} (score: $highestScore)',
+        );
       }
     } catch (e) {
       debugPrint('[TTS] Could not set natural voice: $e');
@@ -326,6 +347,29 @@ class FlutterTtsService implements TtsService {
       }
     } catch (e) {
       debugPrint('[TTS] Speech error: $e');
+      _setState(TtsState.error);
+    }
+  }
+
+  @override
+  Future<void> speakSsml(String ssmlText, {bool interrupt = true}) async {
+    final cleanSsml = FlutterTtsService.prepareNaturalSpeech(ssmlText);
+    if (cleanSsml.isEmpty) return;
+    await initialize();
+
+    try {
+      if (interrupt && _state == TtsState.speaking) {
+        await _flutterTts.stop();
+      }
+
+      _lastSpokenText = ssmlText;
+      _setState(TtsState.speaking);
+      final result = await _flutterTts.speak(cleanSsml);
+      if (result != 1) {
+        debugPrint('[TTS] SSML Speech returned code $result');
+      }
+    } catch (e) {
+      debugPrint('[TTS] SSML Speech error: $e');
       _setState(TtsState.error);
     }
   }
@@ -422,15 +466,15 @@ class FlutterTtsService implements TtsService {
       _currentPitch = 1.0;
       _currentSpeechRate = 0.55;
     }
-    
+
     // Clear audio cache when persona changes to avoid stale voices
     _audioCache.clear();
-    
+
     await _flutterTts.setPitch(_currentPitch);
     await _flutterTts.setSpeechRate(_currentSpeechRate);
     await _applyBestNaturalVoice(persona: persona);
   }
-  
+
   /// Pre-warms the TTS engine to reduce first-speech latency
   Future<void> _prewarmTts() async {
     try {
@@ -440,7 +484,7 @@ class FlutterTtsService implements TtsService {
       // Ignore warm-up errors
     }
   }
-  
+
   /// Clear cached audio to free memory
   void clearAudioCache() {
     _audioCache.clear();
@@ -495,7 +539,8 @@ class FlutterTtsService implements TtsService {
 
 /// Mock TTS implementation for automated tests
 class MockTtsService implements TtsService {
-  final StreamController<TtsState> _controller = StreamController<TtsState>.broadcast();
+  final StreamController<TtsState> _controller =
+      StreamController<TtsState>.broadcast();
   TtsState _state = TtsState.idle;
   String? _lastSpokenText;
   String? _currentVoiceName = 'Natural Jenny Mock';
@@ -528,6 +573,17 @@ class MockTtsService implements TtsService {
     _state = TtsState.speaking;
     _controller.add(_state);
     // Simulate speech completion
+    _state = TtsState.idle;
+    _controller.add(_state);
+  }
+
+  @override
+  Future<void> speakSsml(String ssmlText, {bool interrupt = true}) async {
+    if (ssmlText.trim().isEmpty) return;
+    _lastSpokenText = ssmlText;
+    spokenHistory.add(ssmlText);
+    _state = TtsState.speaking;
+    _controller.add(_state);
     _state = TtsState.idle;
     _controller.add(_state);
   }
