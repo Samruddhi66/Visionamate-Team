@@ -1,6 +1,7 @@
 import "../../voice_assistant/widgets/voice_assistant_modal.dart";
 
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -231,11 +232,7 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
     final lang = ref.read(preferencesServiceProvider).language;
     final latencyTracker = ref.read(latencyTrackerProvider);
     final offlineManager = ref.read(offlineModeManagerProvider);
-
-    await haptics.trigger(HapticPattern.processingStarted);
-    if (!_isContinuousScan) {
-      voice.speak(strings.analyzingSurroundings);
-    }
+    final sceneChangeDetector = ref.read(sceneChangeDetectorProvider);
 
     final frame = await cameraService.takePicture();
     if (frame == null) {
@@ -248,6 +245,19 @@ class _SceneAnalysisScreenState extends ConsumerState<SceneAnalysisScreen>
         );
       }
       return;
+    }
+
+    // Read frame bytes for scene change detection
+    final Uint8List frameBytes = await frame.readAsBytes();
+    // Skip analysis if scene hasn't changed significantly (saves API calls)
+    if (!sceneChangeDetector.shouldAnalyze(frameBytes)) {
+      setState(() => _isAnalyzing = false);
+      return;
+    }
+
+    await haptics.trigger(HapticPattern.processingStarted);
+    if (!_isContinuousScan) {
+      voice.speak(strings.analyzingSurroundings);
     }
 
     final stopwatch = Stopwatch()..start();

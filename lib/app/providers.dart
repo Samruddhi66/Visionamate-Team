@@ -20,6 +20,7 @@ import '../core/camera/camera_service.dart';
 import '../core/vision/local_vision_service.dart';
 import '../core/vision/adaptive_scan_controller.dart';
 import '../core/vision/obstacle_distance_estimator.dart';
+import '../core/vision/scene_change_detector.dart';
 import '../core/power/battery_optimization_service.dart';
 import '../core/monitoring/latency_tracker.dart';
 import '../core/update/in_app_update_service.dart';
@@ -220,8 +221,22 @@ final obstacleDistanceEstimatorProvider = Provider<ObstacleDistanceEstimator>((
   ref,
 ) {
   final service = ObstacleDistanceEstimator();
-  ref.onDispose(() => service);
+  // No dispose needed - stateless utility class
   return service;
+});
+
+// Scene Change Detector (skip redundant scene analysis)
+final sceneChangeDetectorProvider = Provider<SceneChangeDetector>((ref) {
+  final detector = SceneChangeDetector();
+  ref.onDispose(() => detector.reset());
+  return detector;
+});
+
+// Object Tracker (smooth object tracking across frames)
+final objectTrackerProvider = Provider<ObjectTracker>((ref) {
+  final tracker = ObjectTracker();
+  ref.onDispose(() => tracker.clear());
+  return tracker;
 });
 
 // Latency Tracker
