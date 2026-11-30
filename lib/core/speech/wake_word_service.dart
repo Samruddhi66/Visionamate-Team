@@ -7,7 +7,6 @@ import '../storage/preferences_service.dart';
 import '../haptics/haptic_service.dart';
 import '../haptics/haptic_patterns.dart';
 import '../audio/tts_service.dart';
-import 'voice_command_router.dart';
 
 /// Wake word detection service for hands-free app activation
 /// Uses on-device speech recognition for privacy and battery efficiency
@@ -20,7 +19,6 @@ class WakeWordService {
   final HapticService _hapticService;
   final TtsService _ttsService;
 
-  StreamSubscription? _wakeWordSubscription;
   bool _isListening = false;
   bool _isInitialized = false;
 
@@ -29,12 +27,10 @@ class WakeWordService {
   Function(String)? onError;
 
   WakeWordService({
-    required PreferencesService preferences,
-    required HapticService hapticService,
-    required TtsService ttsService,
-  }) : _preferences = preferences,
-       _hapticService = hapticService,
-       _ttsService = ttsService;
+    required this._preferences,
+    required this._hapticService,
+    required this._ttsService,
+  });
 
   /// Initialize the wake word detection service
   Future<bool> initialize() async {

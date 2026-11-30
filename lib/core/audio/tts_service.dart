@@ -44,6 +44,11 @@ class FlutterTtsService implements TtsService {
   /// Cache for synthesized audio to avoid redundant API calls
   final Map<String, String> _audioCache = {};
 
+  /// Cache for available voices to avoid repeated getVoices() calls
+  List<Map<String, String>>? _cachedVoices;
+  String? _cachedVoicesLocale;
+  String? _cachedVoicesPersona;
+
   FlutterTtsService({FlutterTts? flutterTts})
     : _flutterTts = flutterTts ?? FlutterTts();
 
@@ -184,6 +189,16 @@ class FlutterTtsService implements TtsService {
     String? persona,
   }) async {
     try {
+      final locale = (targetLocale ?? _currentLocale).toLowerCase();
+      final personaKey = (persona ?? _currentPersona).toLowerCase();
+
+      // Use cached voices if locale and persona haven't changed
+      if (_cachedVoices != null &&
+          _cachedVoicesLocale == locale &&
+          _cachedVoicesPersona == personaKey) {
+        return;
+      }
+
       var voicesData = await _flutterTts.getVoices;
       if (kIsWeb) {
         // Browser voices (Chrome/Edge/Safari) load asynchronously from Web Speech API
@@ -201,7 +216,6 @@ class FlutterTtsService implements TtsService {
         return;
       }
 
-      final locale = (targetLocale ?? _currentLocale).toLowerCase();
       final langPrefix = locale.split('-').first;
 
       final voices = <Map<String, String>>[];
@@ -216,6 +230,11 @@ class FlutterTtsService implements TtsService {
       }
 
       if (voices.isEmpty) return;
+
+      // Cache the voices for future use
+      _cachedVoices = voices;
+      _cachedVoicesLocale = locale;
+      _cachedVoicesPersona = personaKey;
 
       // Filter by language code
       var matchingVoices = voices.where((v) {
@@ -239,7 +258,6 @@ class FlutterTtsService implements TtsService {
 
       final pool = matchingVoices.isNotEmpty ? matchingVoices : voices;
 
-      final personaKey = (persona ?? _currentPersona).toLowerCase();
       final wantsFemale = personaKey.contains('female');
       final wantsMale = personaKey.contains('male');
 

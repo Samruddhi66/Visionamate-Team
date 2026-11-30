@@ -7,9 +7,9 @@ class AdaptiveScanController {
   final StreamController<int> _intervalController =
       StreamController<int>.broadcast();
 
-  int _currentIntervalMs = 3200; // Default scan interval
-  int _minIntervalMs = 1500; // Fastest scan when motion detected
-  int _maxIntervalMs = 6000; // Slowest scan when static
+  int _currentIntervalMs = 2000; // Default scan interval (snappier detection)
+  int _minIntervalMs = 1200; // Fastest scan when motion detected
+  int _maxIntervalMs = 4000; // Slowest scan when static
   bool _isScanning = false;
 
   Stream<int> get intervalStream => _intervalController.stream;

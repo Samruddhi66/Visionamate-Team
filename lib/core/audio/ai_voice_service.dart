@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import '../storage/preferences_service.dart';
@@ -30,6 +31,10 @@ class AiVoiceService {
   final Map<String, String> _audioCache = {};
 
   bool get isConfigured {
+    // Cloud AI Voice audio playback from dataUri is only implemented for Web HTML5 Audio.
+    // On native mobile (Android/iOS), FlutterTts provides 100% reliable zero-latency on-device speech.
+    if (!kIsWeb) return false;
+
     final provider = preferencesService.aiVoiceProvider;
     if (provider == 'gemini') {
       return preferencesService.hasGeminiApiKey;
