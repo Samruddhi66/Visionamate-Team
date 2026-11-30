@@ -25,6 +25,9 @@ class MockCurrencyDetectionService implements CurrencyDetectionService {
 
   @override
   Future<CurrencyDetectionResult> identifyCurrency(XFile imageFile, {String languageCode = 'en'}) async => result;
+
+  @override
+  Future<List<CurrencyDetectionResult>> identifyMultipleCurrencies(XFile imageFile, {String languageCode = 'en'}) async => [result];
 }
 
 void main() {

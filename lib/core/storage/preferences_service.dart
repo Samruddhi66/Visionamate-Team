@@ -59,6 +59,8 @@ class PreferencesService {
   static const String _keyOpenAiVoice = 'vm_openai_voice';
   static const String _keyGoogleCloudTtsApiKey = 'vm_google_cloud_tts_api_key';
   static const String _keyBhashiniApiKey = 'vm_bhashini_api_key';
+  static const String _keyWakeWordEnabled = 'vm_wake_word_enabled';
+  static const String _keyWakeWordPhrase = 'vm_wake_word_phrase';
   static const String defaultGeminiApiKey = '';
 
   final SharedPreferences _prefs;
@@ -171,6 +173,14 @@ class PreferencesService {
   String get bhashiniApiKey => _prefs.getString(_keyBhashiniApiKey) ?? '';
   Future<void> setBhashiniApiKey(String key) =>
       _prefs.setString(_keyBhashiniApiKey, key);
+
+  bool get wakeWordEnabled => _prefs.getBool(_keyWakeWordEnabled) ?? false;
+  Future<void> setWakeWordEnabled(bool enabled) =>
+      _prefs.setBool(_keyWakeWordEnabled, enabled);
+
+  String get wakeWordPhrase => _prefs.getString(_keyWakeWordPhrase) ?? 'open visionmate';
+  Future<void> setWakeWordPhrase(String phrase) =>
+      _prefs.setString(_keyWakeWordPhrase, phrase.toLowerCase().trim());
 
   String get openAiApiKey => _secureDecrypt(_prefs.getString(_keyOpenAiApiKey));
   Future<void> setOpenAiApiKey(String key) =>

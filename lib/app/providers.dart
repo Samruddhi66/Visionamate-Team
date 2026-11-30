@@ -7,6 +7,7 @@ import '../core/audio/ai_voice_service.dart';
 import '../core/audio/cloud_tts_service.dart';
 import '../core/audio/voice_persona_service.dart';
 import '../core/speech/speech_service.dart';
+import '../core/speech/wake_word_service.dart';
 import '../core/haptics/haptic_service.dart';
 import '../core/haptics/haptic_patterns.dart';
 import '../core/coordinator/unified_voice_controller.dart';
@@ -254,6 +255,22 @@ final unifiedVoiceControllerProvider = Provider<UnifiedVoiceController>((ref) {
 
   ref.onDispose(() => controller.dispose());
   return controller;
+});
+
+// Wake Word Service Provider
+final wakeWordServiceProvider = Provider<WakeWordService>((ref) {
+  final prefs = ref.watch(preferencesServiceProvider);
+  final haptics = ref.watch(hapticServiceProvider);
+  final tts = ref.watch(ttsServiceProvider);
+
+  final service = WakeWordService(
+    preferences: prefs,
+    hapticService: haptics,
+    ttsService: tts,
+  );
+
+  ref.onDispose(() => service.dispose());
+  return service;
 });
 
 // Theme Mode State Notifier
